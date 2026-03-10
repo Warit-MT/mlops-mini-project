@@ -1,0 +1,31 @@
+{
+  "trained_at": "2026-03-10T18:37:26.723533+00:00",
+  "n_samples": 4350,
+  "risk_levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scam_types": [
+    "advance_fee_refund",
+    "benign_or_unknown",
+    "crypto_forex_scam",
+    "delivery_fee_customs",
+    "fake_charity_donation",
+    "fake_government_notification",
+    "impersonation_agency_bank",
+    "investment_high_return",
+    "loan_fee_scam",
+    "lottery_prize_scam",
+    "money_mule_recruitment",
+    "online_gambling_scam",
+    "phishing_otp_credentials",
+    "pyramid_ponzi_mlm",
+    "romance_scam",
+    "sim_swap_account_takeover",
+    "task_job_scam"
+  ],
+  "evaluation": "hold-out"
+}

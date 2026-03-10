@@ -1,0 +1,18 @@
+{
+  "total": 4350,
+  "risk_level_distribution": {
+    "1": 2886,
+    "2": 1136,
+    "3": 266,
+    "4": 62
+  },
+  "scam_type_distribution": {
+    "advance_fee_refund": 18,
+    "benign_or_unknown": 4228,
+    "crypto_forex_scam": 52,
+    "investment_high_return": 15,
+    "loan_fee_scam": 9,
+    "online_gambling_scam": 16,
+    "task_job_scam": 12
+  }
+}

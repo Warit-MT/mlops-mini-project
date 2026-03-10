@@ -1,0 +1,46 @@
+# Celery Beat - Periodic Task Scheduler
+FROM python:3.11-slim AS base
+
+WORKDIR /app
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Bangkok
+
+RUN apt-get update && apt-get install -y \
+    tzdata \
+    build-essential \
+    && ln -fs /usr/share/zoneinfo/Asia/Bangkok /etc/localtime \
+    && dpkg-reconfigure -f noninteractive tzdata \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir uv
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --no-dev
+
+# Production stage
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Bangkok
+
+RUN apt-get update && apt-get install -y \
+    tzdata \
+    && ln -fs /usr/share/zoneinfo/Asia/Bangkok /etc/localtime \
+    && dpkg-reconfigure -f noninteractive tzdata \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=base /app/.venv /app/.venv
+
+COPY shared/ ./shared/
+COPY core/ ./core/
+COPY services/__init__.py ./services/
+COPY services/algorithm_ad/ ./services/algorithm_ad/
+COPY services/algorithm_feed/ ./services/algorithm_feed/
+
+ENV PYTHONPATH=/app
+ENV PATH="/app/.venv/bin:$PATH"
+
+CMD ["celery", "-A", "core.celery", "beat", "--loglevel=info"]
